@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import Navbar from "../components/navbar";
 import html2pdf from "html2pdf.js";
 
 import logo from "../assets/VIS-LOGO.png";
@@ -8,7 +8,6 @@ import printIcon from "../assets/print_icon.png";
 
 export default function PayslipView() {
   const [info, setInfo] = useState(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("payslip-data"));
@@ -35,41 +34,17 @@ export default function PayslipView() {
   return (
     <div className="min-h-screen bg-white font-fredoka">
 
-      {/* HEADER (hidden on print) */}
-      <header className="w-full bg-white border-b print:hidden">
-        <div className="max-w-7xl mx-auto flex items-center justify-between p-6">
-          <div className="flex flex-col items-start gap-4">
-            <h1 className="text-xl md:text-2xl font-bold text-[#2D1E64]">
-              VETRI IT SYSTEMS
-            </h1>
-            <p className="text-sm text-gray-500 -mt-1">-Employee Payslip-</p>
-          </div>
+      {/* HEADER */}
+      <Navbar />
 
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => navigate("/payslipform")}
-              className="text-purple-700 font-medium"
-            >
-              Generate Payslip
-            </button>
-
-            <button
-              onClick={() => navigate("/")}
-              className="bg-[#1e0d69] text-white px-4 py-2 rounded"
-            >
-              Logout
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* TITLE BAR */}
+      {/* TITLE BAR (hidden on print) */}
       <section className="bg-[#F2FBEF] py-6 print:hidden">
         <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-lg md:text-xl font-semibold">EMPLOYEE PAYSLIP</h2>
 
-          {/* PRINT + DOWNLOAD BUTTONS */}
+          {/* ACTION BUTTONS */}
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 mt-6">
+
             {/* PRINT */}
             <button
               onClick={() => window.print()}
@@ -103,7 +78,7 @@ export default function PayslipView() {
           "
         >
 
-          {/* TOP SECTION */}
+          {/* TOP HEADER */}
           <div className="flex flex-col md:flex-row md:justify-between gap-4">
             <div className="flex items-start gap-4">
               <img src={logo} alt="company" className="w-16 h-16" />
@@ -138,7 +113,7 @@ export default function PayslipView() {
               <p><strong>Payment Date :</strong> {info.paymentDate}</p>
             </div>
 
-            {/* EARNINGS + DEDUCTIONS */}
+            {/* EARNINGS & DEDUCTIONS */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
               {/* EARNINGS CARD */}
@@ -156,14 +131,13 @@ export default function PayslipView() {
                   </div>
                 </div>
 
-                {/* FIXED BOTTOM BAR */}
-                <div className="bg-[#1e0d69] text-white px-4 py-2 flex justify-between items-center whitespace-nowrap">
+                <div className="bg-[#1e0d69] text-white px-4 py-2 flex justify-between items-center">
                   <span>Gross Earnings</span>
                   <span>₹ {info.grossEarnings}</span>
                 </div>
               </div>
 
-              {/* DEDUCTIONS CARD */}
+              {/* DEDUCTION CARD */}
               <div className="border rounded-lg overflow-hidden flex flex-col justify-between h-full">
                 <div>
                   <div className="bg-[#F2FBEF] px-4 py-2 font-semibold text-sm">Deduction</div>
@@ -175,8 +149,7 @@ export default function PayslipView() {
                   </div>
                 </div>
 
-                {/* FIXED BOTTOM BAR */}
-                <div className="bg-[#1e0d69] text-white px-4 py-2 flex justify-between items-center whitespace-nowrap">
+                <div className="bg-[#1e0d69] text-white px-4 py-2 flex justify-between items-center">
                   <span>Total Deduction</span>
                   <span>₹ {info.totalDeductions}</span>
                 </div>
@@ -185,7 +158,7 @@ export default function PayslipView() {
             </div>
           </div>
 
-          {/* NET PAY */}
+          {/* NET PAY SECTION */}
           <div className="mt-6 bg-[#F2FBEF] p-4 rounded-lg flex justify-between items-center">
             <div>
               <p className="text-sm font-semibold">TOTAL NET PAYABLE</p>
@@ -199,6 +172,7 @@ export default function PayslipView() {
             </div>
           </div>
 
+          {/* AMOUNT IN WORDS */}
           <p className="text-center text-xs text-gray-700 mt-3">
             Amount in words : Indian Rupee {info.netPay} Only
           </p>
